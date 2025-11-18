@@ -1,0 +1,79 @@
+/* === YOUR ORIGINAL CSS === */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    overflow-y: auto;       /* CHANGED: Was overflow: hidden */
+    align-items: flex-start;  /* ADDED: Aligns menu to the top */
+    padding: 40px 0;        /* ADDED: Gives spacing at top/bottom */
+}
+
+canvas {
+    display: block;
+    border: 4px solid #2c3e50;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.game-container {
+    position: relative;
+}
+
+.menu-button {
+    transition: all 0.3s ease;
+}
+
+.menu-button:hover {
+    transform: scale(1.05);
+}
+
+.modal {
+    backdrop-filter: blur(5px);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+.pixel-border {
+    border: 4px solid;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #000 0px,
+        #000 4px,
+        transparent 4px,
+        transparent 8px
+    ) 4;
+}
+
+.coin-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, #ff9800 100%);
+    border-radius: 50%;
+    border: 2px solid #ff9800;
+}
+
+/* === NEW STYLES FOR LOGIN/UI === */
+.hidden {
+    display: none;
+}
+
+/* Ensure auth forms use the game font */
+#authContainer input, #authContainer button, #authContainer p, #authContainer h2 {
+    font-family: 'Press Start 2P', cursive;
+}
+#authContainer input {
+    font-size: 14px;
+}
